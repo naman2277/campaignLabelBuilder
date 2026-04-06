@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IndiGo · Label Forge</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brand:#0F0535;--brand-2:#1B0060;--purple:#4A00CC;--purple-l:#7B2FFF;--purple-bg:#F3EDFF;--purple-bdr:#DDD0FF;
+  --orange:#FF6B35;--orange-bg:#FFF5F0;--orange-bdr:#FFD4C0;
+  --teal:#0694A2;--teal-bg:#EDFCFD;--teal-bdr:#99E6EE;
+  --green:#16A34A;--green-bg:#F0FDF4;--green-bdr:#BBF7D0;
+  --red:#DC2626;--red-bg:#FEF2F2;--red-bdr:#FECACA;
+  --amber:#D97706;--amber-bg:#FFFBEB;--amber-bdr:#FDE68A;
+  --bg:#F4F3FF;--white:#fff;
+  --border:#E5E7EB;--border-h:#C4B5FD;--border-focus:#7B2FFF;
+  --text:#111827;--text-2:#6B7280;--text-3:#9CA3AF;
+  --r:8px;--r-lg:14px;--r-xl:18px;
+  --sh:0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.04);
+  --sh-lg:0 10px 28px rgba(0,0,0,.1),0 4px 8px rgba(0,0,0,.05);
+  --sh-purple:0 0 0 3px rgba(123,47,255,.1);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.5}
+
+/* NAV */
+.nav{background:var(--brand);height:56px;display:flex;align-items:center;padding:0 28px;justify-content:space-between;position:sticky;top:0;z-index:300;border-bottom:1px solid rgba(255,255,255,.06)}
+.nav-l{display:flex;align-items:center;gap:12px}
+.nav-logo{width:34px;height:34px;background:var(--orange);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;flex-shrink:0;font-family:'Instrument Serif',serif;letter-spacing:-.02em}
+.nav-brand{font-size:15px;font-weight:700;color:#fff;font-family:'Instrument Serif',serif;letter-spacing:-.01em}
+.nav-sep{width:1px;height:18px;background:rgba(255,255,255,.12)}
+.nav-sub{font-size:12px;color:rgba(255,255,255,.4)}
+.nav-badge{font-size:10px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.5);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:3px 11px;text-transform:uppercase}
+.nav-r{display:flex;align-items:center;gap:8px}
+.nav-clock{font-size:11px;font-weight:600;color:rgba(255,255,255,.65);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:5px 10px;font-family:'JetBrains Mono',monospace}
+.nav-reset{height:30px;padding:0 14px;border-radius:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.55);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s}
+.nav-reset:hover{background:rgba(255,255,255,.14);color:#fff}
+
+/* LAYOUT */
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:760px){.two-col{grid-template-columns:1fr}}
+
+/* SECTION HEADER */
+.sec-head{margin-bottom:20px}
+.sec-badge{display:inline-flex;align-items:center;gap:6px;background:var(--purple-bg);border:1px solid var(--purple-bdr);border-radius:20px;padding:3px 12px;font-size:11px;font-weight:600;color:var(--purple);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.sec-title{font-size:21px;font-weight:700;color:var(--brand-2);letter-spacing:-.03em;font-family:'JetBrains Mono',monospace}
+.sec-sub{font-size:12.5px;color:var(--text-3);margin-top:3px}
+
+/* CARDS */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:18px 20px;margin-bottom:14px;box-shadow:var(--sh)}
+.card-head{display:flex;align-items:center;gap:10px;margin-bottom:15px}
+.card-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.card-icon.purple{background:var(--purple-bg)}
+.card-icon.orange{background:var(--orange-bg)}
+.card-icon.teal{background:var(--teal-bg)}
+.card-icon.green{background:var(--green-bg)}
+.card-icon.amber{background:var(--amber-bg)}
+.card-title{font-size:13.5px;font-weight:700;color:var(--text)}
+.card-sub{font-size:11.5px;color:var(--text-3);margin-top:1px}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:600px){.g2,.g3{grid-template-columns:1fr}}
+
+/* FIELD */
+.field{display:flex;flex-direction:column;gap:5px}
+.field+.field{margin-top:12px}
+.lbl{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3)}
+.lbl .req{color:var(--red);margin-left:2px}
+input[type=text],input[type=number],input[type=date],select,textarea{
+  width:100%;height:36px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);
+  color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;padding:0 11px;outline:none;
+  transition:border-color .15s,background .15s,box-shadow .15s;-webkit-appearance:none;appearance:none
+}
+input::placeholder{color:var(--text-3)}
+input:focus,select:focus{border-color:var(--border-focus);background:var(--white);box-shadow:var(--sh-purple)}
+input.err{border-color:var(--red-bdr);background:var(--red-bg)}
+select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239CA3AF' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center;padding-right:30px;cursor:pointer
+}
+
+/* PILLS */
+.pill-row{display:flex;gap:6px;flex-wrap:wrap}
+.pill{height:30px;padding:0 13px;border-radius:20px;border:1.5px solid var(--border);background:var(--white);color:var(--text-2);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .14s;white-space:nowrap;user-select:none;display:flex;align-items:center}
+.pill:hover{border-color:var(--border-h);color:var(--purple)}
+.pill.on{background:var(--purple-bg);border-color:var(--purple-bdr);color:var(--purple)}
+.pill.ch-on{background:var(--teal-bg);border-color:var(--teal-bdr);color:var(--teal);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700}
+
+/* SIGN TOGGLE */
+.sign-tog{display:flex;border:1.5px solid var(--border);border-radius:var(--r);overflow:hidden;height:36px;flex-shrink:0}
+.sign-btn{width:36px;height:100%;background:var(--bg);border:none;color:var(--text-3);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .12s;user-select:none}
+.sign-btn+.sign-btn{border-left:1.5px solid var(--border)}
+.sign-btn.on{background:var(--purple-bg);color:var(--purple);font-weight:700}
+
+/* BUCKET CHIP */
+.bucket-chip-inner{display:inline-flex;align-items:center;gap:6px;background:var(--teal-bg);border:1px solid var(--teal-bdr);color:var(--teal);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700}
+
+/* HINT */
+.hint{font-size:11px;color:var(--text-3);margin-top:5px;display:flex;align-items:flex-start;gap:4px}
+
+/* LABEL OUTPUT BOX */
+.label-output{background:linear-gradient(135deg,var(--brand) 0%,#2D0B9E 100%);border-radius:var(--r-xl);padding:22px 24px;margin-bottom:0;box-shadow:0 8px 32px rgba(27,0,96,.22)}
+.label-output-title{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.label-output-title span.dot{width:7px;height:7px;background:var(--orange);border-radius:50%;display:inline-block;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.label-val{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#fff;line-height:2.1;word-break:break-all}
+.label-val .ph{color:rgba(255,255,255,.22);font-style:italic}
+.label-val .sep{color:#FF8C5E;opacity:.7}
+.label-val .seg{color:#fff}
+.label-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+.btn-copy{height:34px;padding:0 18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:6px;color:#fff;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .14s;display:flex;align-items:center;gap:6px}
+.btn-copy:hover{background:rgba(255,255,255,.18)}
+.btn-copy.green-flash{background:rgba(22,163,74,.4);border-color:rgba(22,163,74,.6)}
+
+/* CAMP NAMES BOX */
+.camp-names-box{background:var(--brand);border-radius:var(--r-lg);padding:16px 18px;margin-bottom:14px}
+.camp-names-title{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px}
+.camp-name-line{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:rgba(255,255,255,.85);margin-bottom:5px;padding:5px 8px;background:rgba(255,255,255,.05);border-radius:5px;border:1px solid rgba(255,255,255,.07)}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--brand-2);color:#fff;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;padding:10px 22px;border-radius:30px;opacity:0;transition:all .22s;pointer-events:none;z-index:99999;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.22)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* CHANNEL OVERRIDE GRIDS */
+.ch-override-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:560px){.ch-override-grid{grid-template-columns:1fr}}
+.ch-card{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);padding:12px}
+.ch-card-label{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.ch-tag{display:inline-block;background:var(--teal-bg);border:1px solid var(--teal-bdr);border-radius:4px;padding:1px 7px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--teal);font-weight:700}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:24px 16px;color:var(--text-3);font-size:12px}
+.empty-state .es-icon{font-size:28px;margin-bottom:8px;display:block;opacity:.5}
+
+/* VALIDATION */
+.valert{display:none;align-items:center;gap:5px;margin-top:5px;padding:5px 10px;border-radius:var(--r);font-size:11px;font-weight:600;background:var(--red-bg);border:1px solid var(--red-bdr);color:var(--red)}
+.valert.show{display:flex}
+
+/* ANIMATE */
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.card{animation:fadeIn .25s ease both}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-l">
+    <div class="nav-logo">6E</div>
+    <div class="nav-brand">Label Forge</div>
+    <div class="nav-sep"></div>
+    <div class="nav-sub">Delivery Label Generator</div>
+    <div class="nav-badge">IndiGo CamOps</div>
+  </div>
+  <div class="nav-r">
+    <div class="nav-clock" id="nav-clock"></div>
+    <button class="nav-reset" onclick="resetAll()">↺ Reset</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- PAGE TITLE -->
+  <div class="sec-head">
+    <div class="sec-badge">🏷️ Naming Tool</div>
+    <div class="sec-title">Delivery Label Generator</div>
+    <div class="sec-sub">Build structured 7-part delivery labels: CampaignName_Week+Channel_Cohort_Bucket_Type_Schedule_Experience</div>
+  </div>
+
+  <!-- ─── INPUTS (single column) ─── -->
+  <div>
+
+      <!-- 1. Campaign Identity -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon orange">📌</div>
+          <div><div class="card-title">Campaign Identity</div><div class="card-sub">Name and channels for this campaign</div></div>
+        </div>
+        <div class="field">
+          <div class="lbl">Campaign Name <span class="req">*</span></div>
+          <input type="text" id="camp-name" placeholder="e.g. Sale or BookNow (no spaces/underscores)" oninput="validateCampName();updateLabel()">
+          <div class="valert" id="err-campname">⚠ No underscores ( _ ) allowed in campaign name</div>
+          <div class="hint">💡 Auto Campaign Name will be: <span style="font-family:'JetBrains Mono',monospace;color:var(--purple);font-size:10.5px">IndiGo Sale_W01+EM_AD_ActiveBase_25042026</span></div>
+        </div>
+        <div class="g2" style="margin-top:12px">
+          <div class="field">
+            <div class="lbl">Campaign Type <span class="req">*</span></div>
+            <div class="pill-row" id="adhoc-auto-pills">
+              <div class="pill" data-v="AD" onclick="setAdhocAuto(this)" title="Adhoc — one-time send">AD — Adhoc</div>
+              <div class="pill" data-v="AT" onclick="setAdhocAuto(this)" title="Automated — triggered/journey">AT — Automated</div>
+            </div>
+          </div>
+          <div class="field">
+            <div class="lbl">Deployment Date <span class="req">*</span></div>
+            <input type="date" id="deploy-date" oninput="updateLabel()" style="height:36px">
+          </div>
+        </div>
+        <div class="field">
+          <div class="lbl">Select Channels <span class="req">*</span></div>
+          <div class="pill-row" id="ch-pills">
+            <div class="pill" data-v="EM" onclick="toggleChannel(this)">Email (EM)</div>
+            <div class="pill" data-v="SMS" onclick="toggleChannel(this)">SMS</div>
+            <div class="pill" data-v="WA" onclick="toggleChannel(this)">WhatsApp (WA)</div>
+            <div class="pill" data-v="APN" onclick="toggleChannel(this)">App Push (APN)</div>
+            <div class="pill" data-v="WPN" onclick="toggleChannel(this)">Web Push (WPN)</div>
+            <div class="pill" data-v="RCS" onclick="toggleChannel(this)">RCS</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Week + Campaign Type -->
+      <div class="g2">
+        <div class="card" style="margin-bottom:0">
+          <div class="card-head">
+            <div class="card-icon purple">📅</div>
+            <div><div class="card-title">Week Mode</div></div>
+          </div>
+          <div class="pill-row">
+            <div class="pill on" id="wk-now" onclick="setWkMode('now')">Current Week</div>
+            <div class="pill" id="wk-na" onclick="setWkMode('na')">NA — Recurring</div>
+            <div class="pill" id="wk-pick" onclick="setWkMode('pick')">Pick Week</div>
+          </div>
+          <div id="wk-pk-wrap" style="display:none;margin-top:10px">
+            <input type="number" id="wk-num" min="1" max="52" placeholder="Week number (1–52)" oninput="updateLabel()">
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:0">
+          <div class="card-head">
+            <div class="card-icon green">🏷️</div>
+            <div><div class="card-title">Campaign Type</div></div>
+          </div>
+          <select id="lbl-type" onchange="updateLabel()">
+            <option value="">Select type...</option>
+            <option>Promotional</option>
+            <option>Transactional</option>
+            <option>Abandon Cart</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 3. Cohort + Bucket -->
+      <div class="g2" style="margin-top:14px;position:relative;overflow:visible;z-index:100">
+        <div class="card" style="margin-bottom:0">
+          <div class="card-head">
+            <div class="card-icon orange">👥</div>
+            <div><div class="card-title">Cohort</div><div class="card-sub">Target audience</div></div>
+          </div>
+          <select id="lbl-cohort" onchange="handleCohort()">
+            <option value="">Select cohort...</option>
+            <option>Active Base</option><option>Inactive Base</option><option>Metro to Metro</option><option>Metro to Non Metro</option><option>Non Metro to Metro</option><option>Non Metro to Non Metro</option><option>International Travellers</option><option>Domestic Travellers</option><option>Frequent Openers</option><option>Sun Openers</option><option>Mon Openers</option><option>Tue Openers</option><option>Wed Openers</option><option>Thur Openers</option><option>Fri Openers</option><option>Sat Openers</option><option>Clickers</option><option>Social Media</option><option>Beach Travellers</option><option>Mountain Travellers</option><option>Frequent Flyer</option><option>Relegious Travellers</option><option>Family Travellers</option><option>Student Travellers</option><option>Solo Female Travellers</option><option>Couple Travellers</option><option>Luxury Travellers</option><option>Adventure Travellers</option><option>Leisure Travellers</option><option>PDP Drop off Web</option><option>PDP Drop off App</option><option>SRP Drop off Web</option><option>SRP Drop off App</option><option>Abandon Yesterday</option><option>Booked in Last 30 Mins</option><option>Flight Bookers</option>
+            <option>Other</option>
+          </select>
+          <div id="cohort-custom-wrap" style="display:none;margin-top:8px">
+            <input type="text" id="cohort-custom" placeholder="Custom cohort name..." oninput="updateLabel()">
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:0;position:relative;overflow:visible">
+          <div class="card-head">
+            <div class="card-icon teal">🪣</div>
+            <div><div class="card-title">Bucket</div><div class="card-sub">Campaign category</div></div>
+          </div>
+          <input type="text" id="lbl-bucket-search" placeholder="Search bucket..." oninput="filterBucket()" onfocus="showBucketDd()" onblur="setTimeout(hideBucketDd,200)">
+          <div id="bucket-dd" style="display:none;position:absolute;left:20px;right:20px;background:var(--white);border:1.5px solid var(--border);border-radius:var(--r);margin-top:4px;max-height:180px;overflow-y:auto;box-shadow:0 12px 32px rgba(0,0,0,.15);z-index:500"></div>
+          <div id="bucket-chip" style="margin-top:8px"></div>
+        </div>
+      </div>
+
+      <!-- 4. Schedule -->
+      <div class="card" style="margin-top:14px">
+        <div class="card-head">
+          <div class="card-icon purple">⏱️</div>
+          <div><div class="card-title">Schedule</div><div class="card-sub">Timing logic or trigger offset</div></div>
+        </div>
+        <div class="pill-row" style="margin-bottom:12px">
+          <div class="pill on" id="sch-na" onclick="setSchMode('na')">NA (No Schedule)</div>
+          <div class="pill" id="sch-det" onclick="setSchMode('det')">Custom Timing</div>
+        </div>
+        <div id="sch-wrap" style="display:none">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <select id="sch-pre" onchange="updateLabel()" style="width:80px;height:36px">
+              <option>H</option><option>W</option><option>M</option><option>B</option><option>D</option><option>A</option><option>AB</option>
+            </select>
+            <div class="sign-tog">
+              <button class="sign-btn on" id="sign-plus" onclick="setSign('+')" type="button">+</button>
+              <button class="sign-btn" id="sign-minus" onclick="setSign('-')" type="button">−</button>
+            </div>
+            <input type="number" id="sch-num" min="1" value="1" oninput="updateLabel()" style="width:70px;text-align:center">
+            <select id="sch-unit" onchange="updateLabel()" style="width:110px;height:36px">
+              <option value="m">Minutes</option>
+              <option value="h">Hours</option>
+              <option value="d" selected>Days</option>
+              <option value="mo">Months</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 & 6. Channel-wise Overrides (3-col grid) -->
+      <div class="g3" style="margin-top:14px">
+        <div class="card" style="margin-bottom:0">
+          <div class="card-head">
+            <div class="card-icon amber">🧩</div>
+            <div><div class="card-title">Cohort Overrides</div><div class="card-sub">Per channel</div></div>
+          </div>
+          <div id="channel-cohort-wrap">
+            <div class="empty-state"><span class="es-icon">📡</span>Select channels above</div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:0">
+          <div class="card-head">
+            <div class="card-icon teal">🪣</div>
+            <div><div class="card-title">Bucket Overrides</div><div class="card-sub">Per channel</div></div>
+          </div>
+          <div id="channel-bucket-wrap">
+            <div class="empty-state"><span class="es-icon">📡</span>Select channels above</div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:0">
+          <div class="card-head">
+            <div class="card-icon green">🧪</div>
+            <div><div class="card-title">Experience (A/B)</div><div class="card-sub">Per channel</div></div>
+          </div>
+          <div id="channel-exp-wrap">
+            <div class="empty-state"><span class="es-icon">📡</span>Select channels above</div>
+          </div>
+        </div>
+      </div>
+
+  </div><!-- /inputs -->
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- OUTPUT SECTION — Full width below all inputs           -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div style="margin-top:20px">
+
+    <!-- LIVE DELIVERY LABELS -->
+    <div class="label-output">
+      <div class="label-output-title">
+        <span class="dot"></span>
+        Live Delivery Labels
+      </div>
+      <div class="label-val" id="live-label">
+        <span class="ph">[CampaignName]</span><span class="sep">_</span><span class="ph">[Week+Channel]</span><span class="sep">_</span><span class="ph">[Cohort]</span><span class="sep">_</span><span class="ph">[Bucket]</span><span class="sep">_</span><span class="ph">[Type]</span><span class="sep">_</span><span class="ph">[Schedule]</span><span class="sep">_</span><span class="ph">[Experience]</span>
+      </div>
+      <div class="label-actions">
+        <button class="btn-copy" id="copy-btn" onclick="copyLabels()">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="4" y="4" width="8" height="8" rx="1.5" stroke="white" stroke-width="1.4"/><path d="M2 9V2h7" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg>
+          Copy All Labels
+        </button>
+      </div>
+    </div>
+
+    <!-- AUTO CAMPAIGN NAMES -->
+    <div class="camp-names-box" id="camp-names-outer" style="display:none;margin-top:12px">
+      <div class="camp-names-title">⚙️ Auto Campaign Names — IndiGo {Name}_{Wk} {CH}_{AD/AT}_{Cohort}_{DDMMYYYY}</div>
+      <div id="auto-camp-names" style="font-size:12px;color:rgba(255,255,255,.5)">—</div>
+      <div style="display:flex;justify-content:flex-end;margin-top:8px">
+        <button class="btn-copy" onclick="copyCampNames()">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="4" y="4" width="8" height="8" rx="1.5" stroke="white" stroke-width="1.4"/><path d="M2 9V2h7" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg>
+          Copy Names
+        </button>
+      </div>
+    </div>
+
+    <!-- LABEL COUNT SUMMARY -->
+    <div class="card" id="label-summary-card" style="display:none;margin-top:12px">
+      <div class="card-head">
+        <div class="card-icon green">📊</div>
+        <div><div class="card-title">Label Summary</div><div class="card-sub">Generated label breakdown</div></div>
+      </div>
+      <div id="label-summary-content" style="font-size:13px;color:var(--text-2)"></div>
+    </div>
+
+    <!-- LABEL STRUCTURE REFERENCE -->
+    <div class="card" style="margin-top:12px">
+      <div class="card-head">
+        <div class="card-icon purple">💡</div>
+        <div><div class="card-title">Label Structure</div><div class="card-sub">7-part naming convention</div></div>
+      </div>
+      <div style="font-size:12px;color:var(--text-2);line-height:1.9">
+        <div style="font-family:'JetBrains Mono',monospace;background:var(--bg);padding:10px;border-radius:8px;font-size:11px;color:var(--purple);margin-bottom:12px;word-break:break-all">
+          CampaignName<span style="color:var(--orange)">_</span>Week+Channel<span style="color:var(--orange)">_</span>Cohort<span style="color:var(--orange)">_</span>Bucket<span style="color:var(--orange)">_</span>Type<span style="color:var(--orange)">_</span>Schedule<span style="color:var(--orange)">_</span>Experience
+        </div>
+        <div class="g3">
+          <div><span style="font-weight:700;color:var(--text)">Campaign Name</span><br><span style="color:var(--text-3);font-size:11px">No underscores e.g. SaleJuly</span></div>
+          <div><span style="font-weight:700;color:var(--text)">Week+Channel</span><br><span style="color:var(--text-3);font-size:11px">W14 EM, W14 SMS etc.</span></div>
+          <div><span style="font-weight:700;color:var(--text)">Cohort</span><br><span style="color:var(--text-3);font-size:11px">Target audience segment</span></div>
+          <div style="margin-top:10px"><span style="font-weight:700;color:var(--text)">Bucket</span><br><span style="color:var(--text-3);font-size:11px">Campaign category / intent</span></div>
+          <div style="margin-top:10px"><span style="font-weight:700;color:var(--text)">Type</span><br><span style="color:var(--text-3);font-size:11px">Promotional / Transactional</span></div>
+          <div style="margin-top:10px"><span style="font-weight:700;color:var(--text)">Schedule</span><br><span style="color:var(--text-3);font-size:11px">NA or H+1d, W-2d etc.</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /output section -->
+</div><!-- /wrap -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── DATA ─────────────────────────────────────────────────────────────────────
+const BUCKETS=["Sale","Marketplace","IBC","Upsell","Fare","New Destination","Seasonal","Channel","Engagement","Routes","Informational","Partnerships","Monthly","Destinations"];
+const COHORTS=["Active Base","Inactive Base","Metro to Metro","Metro to Non Metro","Non Metro to Metro","Non Metro to Non Metro","International Travellers","Domestic Travellers","Frequent Openers","Sun Openers","Mon Openers","Tue Openers","Wed Openers","Thur Openers","Fri Openers","Sat Openers","Clickers","Social Media","Beach Travellers","Mountain Travellers","Frequent Flyer","Relegious Travellers","Family Travellers","Student Travellers","Solo Female Travellers","Couple Travellers","Luxury Travellers","Adventure Travellers","Leisure Travellers","PDP Drop off Web","PDP Drop off App","SRP Drop off Web","SRP Drop off App","Abandon Yesterday","Booked in Last 30 Mins","Flight Bookers"];
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+let channels=[];
+let wkMode='now';
+let schMode='na';
+let schSign='+';
+let lblBucket='';
+let adhocAuto='';
+let channelCohortOverrides={};
+let channelBucketOverrides={};
+let channelExperienceOverrides={};
+
+// ─── FISCAL WEEK ─────────────────────────────────────────────────────────────
+function fiscalWk(d){const n=new Date(d),yr=n>=new Date(n.getFullYear(),3,1)?n.getFullYear():n.getFullYear()-1;return Math.max(1,Math.ceil((Math.floor((n-new Date(yr,3,1))/86400000)+1)/7))}
+function curWk(){return "W"+String(fiscalWk(new Date())).padStart(2,"0")}
+const CW=curWk();
+
+// ─── NAV CLOCK ───────────────────────────────────────────────────────────────
+function updateNavClock(){
+  const el=document.getElementById('nav-clock');
+  if(!el) return;
+  const now=new Date();
+  const date=now.toLocaleDateString('en-IN',{day:'2-digit',month:'short'});
+  const time=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
+  el.textContent=`${date} · ${time}`;
+}
+updateNavClock();
+setInterval(updateNavClock,1000);
+
+// ─── TOAST ────────────────────────────────────────────────────────────────────
+function showToast(msg,type='ok'){
+  const t=document.getElementById('toast');
+  t.textContent=type==='err'?'⚠ '+msg:'✓ '+msg;
+  t.style.background=type==='err'?'#DC2626':'#1B0060';
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ─── RESET ────────────────────────────────────────────────────────────────────
+function resetAll(){
+  if(confirm('Reset all fields?')) location.reload();
+}
+
+// ─── ADHOC / AUTOMATED ────────────────────────────────────────────────────────
+function setAdhocAuto(el){
+  const v=el.dataset.v;
+  document.querySelectorAll('#adhoc-auto-pills .pill').forEach(p=>p.classList.remove('on'));
+  if(adhocAuto===v){ adhocAuto=''; } else { el.classList.add('on'); adhocAuto=v; }
+  updateLabel();
+}
+
+function validateCampName(){
+  const cn=document.getElementById('camp-name').value;
+  const hasUnderscore=cn.includes('_');
+  document.getElementById('err-campname').classList.toggle('show',hasUnderscore);
+  document.getElementById('camp-name').classList.toggle('err',hasUnderscore);
+}
+
+// ─── CHANNELS ─────────────────────────────────────────────────────────────────
+function toggleChannel(el){
+  el.classList.toggle('on');
+  const v=el.dataset.v;
+  channels=channels.includes(v)?channels.filter(c=>c!==v):[...channels,v];
+  renderChannelCohortOverrides();
+  renderChannelBucketOverrides();
+  renderChannelExperienceOverrides();
+  renderAutoCampaignNames();
+  updateLabel();
+}
+
+// ─── WEEK MODE ────────────────────────────────────────────────────────────────
+function setWkMode(m){
+  wkMode=m;
+  ['wk-now','wk-na','wk-pick'].forEach(id=>document.getElementById(id).classList.remove('on'));
+  document.getElementById('wk-'+m).classList.add('on');
+  document.getElementById('wk-pk-wrap').style.display=m==='pick'?'block':'none';
+  updateLabel();
+}
+function getWk(){
+  if(wkMode==='now') return CW;
+  if(wkMode==='na') return 'NA';
+  const v=document.getElementById('wk-num').value;
+  return v?'W'+String(parseInt(v)).padStart(2,'0'):'';
+}
+
+// ─── SCHEDULE ─────────────────────────────────────────────────────────────────
+function setSchMode(m){
+  schMode=m;
+  ['sch-na','sch-det'].forEach(id=>document.getElementById(id).classList.remove('on'));
+  document.getElementById('sch-'+m).classList.add('on');
+  document.getElementById('sch-wrap').style.display=m==='det'?'block':'none';
+  updateLabel();
+}
+function setSign(s){
+  schSign=s;
+  document.getElementById('sign-plus').classList.toggle('on',s==='+');
+  document.getElementById('sign-minus').classList.toggle('on',s==='-');
+  updateLabel();
+}
+function getSch(){
+  if(schMode==='na') return 'NA';
+  const p=document.getElementById('sch-pre').value,n=document.getElementById('sch-num').value,u=document.getElementById('sch-unit').value;
+  if(!n) return '';
+  return p+schSign+n+u;
+}
+
+// ─── COHORT ───────────────────────────────────────────────────────────────────
+function handleCohort(){
+  const v=document.getElementById('lbl-cohort').value;
+  document.getElementById('cohort-custom-wrap').style.display=v==='Other'?'block':'none';
+  renderChannelCohortOverrides();
+  renderChannelBucketOverrides();
+  renderChannelExperienceOverrides();
+  updateLabel();
+}
+function getCohort(){
+  const v=document.getElementById('lbl-cohort').value;
+  if(!v) return '';
+  return v==='Other'?(document.getElementById('cohort-custom').value.trim()||''):v;
+}
+function getChannelCohort(ch){
+  const ov=channelCohortOverrides?.[ch];
+  if(ov){
+    const mode=(ov.mode||'').trim(),custom=(ov.custom||'').trim();
+    if(mode==='Other') return custom||'Other';
+    if(mode) return mode;
+  }
+  return getCohort();
+}
+
+// ─── BUCKET ───────────────────────────────────────────────────────────────────
+function filterBucket(){
+  const q=document.getElementById('lbl-bucket-search').value.trim().toLowerCase();
+  const dd=document.getElementById('bucket-dd');
+  dd.innerHTML='';
+  const items=q?BUCKETS.filter(b=>b.toLowerCase().includes(q)):BUCKETS;
+  items.forEach(b=>{
+    const d=document.createElement('div');
+    d.style.cssText='padding:9px 14px;cursor:pointer;font-size:13px;color:#374151;transition:background .1s';
+    d.textContent=b;
+    d.onmousedown=()=>{
+      lblBucket=b;
+      document.getElementById('lbl-bucket-search').value=b;
+      document.getElementById('bucket-chip').innerHTML=`<div class="bucket-chip-inner">${b} <span style="cursor:pointer;opacity:.5;font-size:15px;margin-left:4px" onclick="clearBucket()">×</span></div>`;
+      hideBucketDd();updateLabel();
+    };
+    d.onmouseover=()=>d.style.background='#F3EDFF';
+    d.onmouseout=()=>d.style.background='';
+    dd.appendChild(d);
+  });
+  dd.style.display=items.length?'block':'none';
+}
+function showBucketDd(){filterBucket()}
+function hideBucketDd(){document.getElementById('bucket-dd').style.display='none'}
+function clearBucket(){lblBucket='';document.getElementById('lbl-bucket-search').value='';document.getElementById('bucket-chip').innerHTML='';updateLabel()}
+function getChannelBucket(ch){
+  const ov=channelBucketOverrides?.[ch];
+  if(ov){
+    const mode=(ov.mode||'').trim(),custom=(ov.custom||'').trim();
+    if(mode==='Other') return custom||'Other';
+    if(mode) return mode;
+  }
+  return lblBucket;
+}
+
+// ─── CHANNEL-WISE COHORT OVERRIDES ───────────────────────────────────────────
+function renderChannelCohortOverrides(){
+  const host=document.getElementById('channel-cohort-wrap');
+  if(!host) return;
+  const selected=[...channels];
+  const keep={};
+  selected.forEach(ch=>{if(channelCohortOverrides[ch]) keep[ch]=channelCohortOverrides[ch];});
+  channelCohortOverrides=keep;
+  if(!selected.length){host.innerHTML='<div class="empty-state"><span class="es-icon">📡</span>Select channels above</div>';return;}
+  host.innerHTML=selected.map(ch=>{
+    const ov=channelCohortOverrides[ch]||{};
+    const mode=ov.mode||'',custom=ov.custom||'';
+    return `<div class="ch-card" style="margin-bottom:8px">
+      <div class="ch-card-label"><span class="ch-tag">${ch}</span></div>
+      <select onchange="setChannelCohortMode('${ch}',this.value)" style="font-size:12px;height:32px">
+        <option value="">Use Main</option>
+        ${COHORTS.map(c=>`<option value="${c}" ${mode===c?'selected':''}>${c}</option>`).join('')}
+        <option value="Other" ${mode==='Other'?'selected':''}>Other</option>
+      </select>
+      <input type="text" id="ch-cohort-other-${ch}" placeholder="Custom..." value="${(custom).replace(/"/g,'&quot;')}" oninput="setChannelCohortCustom('${ch}',this.value)" style="margin-top:6px;font-size:12px;height:32px;display:${mode==='Other'?'block':'none'}">
+    </div>`;
+  }).join('');
+}
+function setChannelCohortMode(ch,mode){
+  if(!channelCohortOverrides[ch]) channelCohortOverrides[ch]={mode:'',custom:''};
+  channelCohortOverrides[ch].mode=mode;
+  if(mode!=='Other') channelCohortOverrides[ch].custom='';
+  const other=document.getElementById(`ch-cohort-other-${ch}`);
+  if(other){other.style.display=mode==='Other'?'block':'none';if(mode!=='Other')other.value='';}
+  updateLabel();
+}
+function setChannelCohortCustom(ch,val){
+  if(!channelCohortOverrides[ch]) channelCohortOverrides[ch]={mode:'Other',custom:''};
+  channelCohortOverrides[ch].mode='Other';
+  channelCohortOverrides[ch].custom=(val||'').trim();
+  updateLabel();
+}
+
+// ─── CHANNEL-WISE BUCKET OVERRIDES ───────────────────────────────────────────
+function renderChannelBucketOverrides(){
+  const host=document.getElementById('channel-bucket-wrap');
+  if(!host) return;
+  const selected=[...channels];
+  const keep={};
+  selected.forEach(ch=>{if(channelBucketOverrides[ch]) keep[ch]=channelBucketOverrides[ch];});
+  channelBucketOverrides=keep;
+  if(!selected.length){host.innerHTML='<div class="empty-state"><span class="es-icon">📡</span>Select channels above</div>';return;}
+  host.innerHTML=selected.map(ch=>{
+    const ov=channelBucketOverrides[ch]||{};
+    const mode=ov.mode||'',custom=ov.custom||'';
+    return `<div class="ch-card" style="margin-bottom:8px">
+      <div class="ch-card-label"><span class="ch-tag">${ch}</span></div>
+      <select onchange="setChannelBucketMode('${ch}',this.value)" style="font-size:12px;height:32px">
+        <option value="">Use Main</option>
+        ${BUCKETS.map(b=>`<option value="${b}" ${mode===b?'selected':''}>${b}</option>`).join('')}
+        <option value="Other" ${mode==='Other'?'selected':''}>Other</option>
+      </select>
+      <input type="text" id="ch-bucket-other-${ch}" placeholder="Custom..." value="${(custom).replace(/"/g,'&quot;')}" oninput="setChannelBucketCustom('${ch}',this.value)" style="margin-top:6px;font-size:12px;height:32px;display:${mode==='Other'?'block':'none'}">
+    </div>`;
+  }).join('');
+}
+function setChannelBucketMode(ch,mode){
+  if(!channelBucketOverrides[ch]) channelBucketOverrides[ch]={mode:'',custom:''};
+  channelBucketOverrides[ch].mode=mode;
+  if(mode!=='Other') channelBucketOverrides[ch].custom='';
+  const other=document.getElementById(`ch-bucket-other-${ch}`);
+  if(other){other.style.display=mode==='Other'?'block':'none';if(mode!=='Other')other.value='';}
+  updateLabel();
+}
+function setChannelBucketCustom(ch,val){
+  if(!channelBucketOverrides[ch]) channelBucketOverrides[ch]={mode:'Other',custom:''};
+  channelBucketOverrides[ch].mode='Other';
+  channelBucketOverrides[ch].custom=(val||'').trim();
+  updateLabel();
+}
+
+// ─── CHANNEL-WISE EXPERIENCE ──────────────────────────────────────────────────
+function renderChannelExperienceOverrides(){
+  const host=document.getElementById('channel-exp-wrap');
+  if(!host) return;
+  const selected=[...channels];
+  const keep={};
+  selected.forEach(ch=>{if(channelExperienceOverrides[ch]) keep[ch]=channelExperienceOverrides[ch];});
+  channelExperienceOverrides=keep;
+  if(!selected.length){host.innerHTML='<div class="empty-state"><span class="es-icon">📡</span>Select channels above</div>';return;}
+  host.innerHTML=selected.map(ch=>{
+    const ov=channelExperienceOverrides[ch]||{};
+    const mode=ov.mode||'na';
+    const cc=ov.creativeCount||1,sc=ov.stpCount||1;
+    const amp=!!ov.amp,antn=!!ov.antn;
+    const isEmail=String(ch).toUpperCase()==='EM';
+    return `<div class="ch-card">
+      <div class="ch-card-label"><span class="ch-tag">${ch}</span> Experience</div>
+      <select onchange="setChannelExpMode('${ch}',this.value)" style="font-size:12px;height:32px">
+        <option value="na" ${mode==='na'?'selected':''}>No A/B (NA)</option>
+        <option value="ab" ${mode==='ab'?'selected':''}>Has A/B</option>
+      </select>
+      <div id="ch-exp-detail-${ch}" style="display:${mode==='ab'?'block':'none'};margin-top:8px">
+        <select id="ch-exp-cc-${ch}" onchange="setChannelExpCounts('${ch}')" style="font-size:12px;height:32px;margin-bottom:6px">
+          <option value="1" ${String(cc)==='1'?'selected':''}>${isEmail?'Creative 1':'A1'}</option>
+          <option value="2" ${String(cc)==='2'?'selected':''}>${isEmail?'Creative 2':'A2'}</option>
+          <option value="3" ${String(cc)==='3'?'selected':''}>${isEmail?'Creative 3':'A3'}</option>
+          <option value="4" ${String(cc)==='4'?'selected':''}>${isEmail?'Creative 4':'A4'}</option>
+        </select>
+        ${isEmail?`<select id="ch-exp-sc-${ch}" onchange="setChannelExpCounts('${ch}')" style="font-size:12px;height:32px;margin-bottom:6px">
+          <option value="1" ${String(sc)==='1'?'selected':''}>STP 1</option>
+          <option value="2" ${String(sc)==='2'?'selected':''}>STP 2</option>
+          <option value="3" ${String(sc)==='3'?'selected':''}>STP 3</option>
+          <option value="4" ${String(sc)==='4'?'selected':''}>STP 4</option>
+        </select>
+        <div style="display:flex;gap:10px;margin-top:4px">
+          <label style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-3)"><input type="checkbox" ${amp?'checked':''} onchange="setChannelExpFlag('${ch}','amp',this.checked)"> AMP</label>
+          <label style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-3)"><input type="checkbox" ${antn?'checked':''} onchange="setChannelExpFlag('${ch}','antn',this.checked)"> ANTN</label>
+        </div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+function setChannelExpMode(ch,mode){
+  if(!channelExperienceOverrides[ch]) channelExperienceOverrides[ch]={mode:'na',creativeCount:1,stpCount:1,amp:false,antn:false};
+  channelExperienceOverrides[ch].mode=mode;
+  const d=document.getElementById(`ch-exp-detail-${ch}`);
+  if(d) d.style.display=mode==='ab'?'block':'none';
+  updateLabel();
+}
+function setChannelExpCounts(ch){
+  if(!channelExperienceOverrides[ch]) channelExperienceOverrides[ch]={mode:'ab',creativeCount:1,stpCount:1,amp:false,antn:false};
+  channelExperienceOverrides[ch].mode='ab';
+  channelExperienceOverrides[ch].creativeCount=parseInt(document.getElementById(`ch-exp-cc-${ch}`)?.value||'1',10);
+  const sc=document.getElementById(`ch-exp-sc-${ch}`);
+  if(sc) channelExperienceOverrides[ch].stpCount=parseInt(sc.value||'1',10);
+  updateLabel();
+}
+function setChannelExpFlag(ch,flag,on){
+  if(!channelExperienceOverrides[ch]) channelExperienceOverrides[ch]={mode:'na',creativeCount:1,stpCount:1,amp:false,antn:false};
+  channelExperienceOverrides[ch][flag==='amp'?'amp':'antn']=!!on;
+  updateLabel();
+}
+function getExpCombosFromState(ch,mode,creativeCount,stpCount,ampOn,antOn){
+  if(mode!=='ab') return ['NA'];
+  const isEmail=String(ch||'').toUpperCase()==='EM';
+  if(isEmail){
+    const letters=Array.from({length:Math.max(1,parseInt(creativeCount||1,10))},(_,i)=>String.fromCharCode('A'.charCodeAt(0)+i));
+    const nums=Array.from({length:Math.max(1,parseInt(stpCount||1,10))},(_,i)=>String(i+1));
+    const combos=[];
+    letters.forEach(L=>{nums.forEach(N=>{const parts=[`${L}${N}`];if(ampOn)parts.push('AMP');if(antOn)parts.push('ANTN');combos.push(parts.join(' '));});});
+    return combos;
+  }
+  const count=Math.max(1,parseInt(creativeCount||1,10));
+  return Array.from({length:count},(_,i)=>`A${i+1}`);
+}
+function getChannelExpCombos(ch){
+  const ov=channelExperienceOverrides?.[ch]||{};
+  return getExpCombosFromState(ch,ov.mode||'na',ov.creativeCount||1,ov.stpCount||1,!!ov.amp,!!ov.antn);
+}
+
+// ─── CAMP NAMES ───────────────────────────────────────────────────────────────
+function getDeployDate(){
+  const val=document.getElementById('deploy-date')?.value;
+  if(!val) return '';
+  const [yr,mo,dy]=val.split('-');
+  return `${dy}${mo}${yr}`;
+}
+function renderAutoCampaignNames(){
+  const outer=document.getElementById('camp-names-outer');
+  const host=document.getElementById('auto-camp-names');
+  if(!host||!outer) return;
+  if(!channels.length){outer.style.display='none';return;}
+  outer.style.display='block';
+  const rawName=(document.getElementById('camp-name').value.trim()||'[Name]');
+  const campName=`IndiGo ${rawName}`;
+  const wk=getWk()||'WK';
+  const adAt=adhocAuto||'[AD/AT]';
+  const cohortVal=getCohort()||'[PrimaryCohort]';
+  const dateStr=getDeployDate()||'[DDMMYYYY]';
+  const lines=channels.map(ch=>`${campName}_${wk}+${ch}_${adAt}_${cohortVal}_${dateStr}`);
+  host.innerHTML=lines.map(v=>`<div class="camp-name-line">${v}</div>`).join('');
+}
+
+// ─── MAIN LABEL UPDATER ───────────────────────────────────────────────────────
+function updateLabel(){
+  const PARTS=['Campaign','Week+Ch','Cohort','Bucket','Type','Schedule','Experience'];
+  const vals=[
+    document.getElementById('camp-name').value.trim(),
+    getWk(),
+    getCohort(),
+    lblBucket,
+    document.getElementById('lbl-type').value,
+    getSch(),
+    'NA'
+  ];
+
+  const box=document.getElementById('live-label');
+  const selected=channels;
+
+  let allLabels=[];
+
+  if(selected.length){
+    selected.forEach(ch=>{
+      const expCombos=getChannelExpCombos(ch);
+      expCombos.forEach(exp=>{
+        const row=[...vals];
+        row[1]=getWk()+(ch?' '+ch:'');
+        row[2]=getChannelCohort(ch)||row[2];
+        row[3]=getChannelBucket(ch)||row[3];
+        row[6]=exp;
+        allLabels.push(row.join('_'));
+      });
+    });
+    box.innerHTML=allLabels.map(v=>`<div style="margin-bottom:3px">${v}</div>`).join('');
+  } else {
+    const base=vals.map((v,i)=>v?`<span class="seg">${v}</span>`:`<span class="ph">[${PARTS[i]}]</span>`).join('<span class="sep">_</span>');
+    box.innerHTML=base;
+  }
+
+  // Label summary
+  const sumCard=document.getElementById('label-summary-card');
+  const sumContent=document.getElementById('label-summary-content');
+  if(allLabels.length>0){
+    sumCard.style.display='block';
+    sumContent.innerHTML=`
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-3);margin-bottom:3px">Total Labels</div>
+          <div style="font-size:22px;font-weight:800;color:var(--purple);font-family:'JetBrains Mono',monospace">${allLabels.length}</div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-3);margin-bottom:3px">Channels</div>
+          <div style="font-size:22px;font-weight:800;color:var(--teal);font-family:'JetBrains Mono',monospace">${selected.length}</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:12px;color:var(--text-3)">
+        ${selected.map(ch=>{const combos=getChannelExpCombos(ch);return `<span style="margin-right:12px"><span style="font-family:'JetBrains Mono',monospace;color:var(--teal);font-weight:700">${ch}</span>: ${combos.length} label${combos.length>1?'s':''}</span>`;}).join('')}
+      </div>`;
+  } else {
+    sumCard.style.display='none';
+  }
+
+  renderAutoCampaignNames();
+}
+
+// ─── COPY ─────────────────────────────────────────────────────────────────────
+async function copyLabels(){
+  const box=document.getElementById('live-label');
+  const divs=box.querySelectorAll(':scope > div');
+  let text='';
+  if(divs.length){
+    text=Array.from(divs).map(d=>d.textContent.trim()).filter(Boolean).join('\n');
+  } else {
+    text=(box.textContent||'').trim();
+  }
+  if(!text||text.includes('[')){showToast('Fill required fields first','err');return;}
+  try{
+    await navigator.clipboard.writeText(text);
+  } catch(e){
+    const ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.left='-9999px';
+    document.body.appendChild(ta);ta.focus();ta.select();
+    document.execCommand('copy');ta.remove();
+  }
+  const btn=document.getElementById('copy-btn');
+  btn.classList.add('green-flash');
+  btn.innerHTML='✓ Copied!';
+  setTimeout(()=>{btn.classList.remove('green-flash');btn.innerHTML='<svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="4" y="4" width="8" height="8" rx="1.5" stroke="white" stroke-width="1.4"/><path d="M2 9V2h7" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg> Copy All Labels';},2000);
+  showToast('Labels copied to clipboard');
+}
+async function copyCampNames(){
+  const host=document.getElementById('auto-camp-names');
+  const divs=host.querySelectorAll('.camp-name-line');
+  const text=Array.from(divs).map(d=>d.textContent.trim()).filter(Boolean).join('\n');
+  if(!text){showToast('No campaign names to copy','err');return;}
+  try{await navigator.clipboard.writeText(text);}catch(e){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.left='-9999px';document.body.appendChild(ta);ta.focus();ta.select();document.execCommand('copy');ta.remove();}
+  showToast('Campaign names copied');
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+updateLabel();
+</script>
+</body>
+</html>
